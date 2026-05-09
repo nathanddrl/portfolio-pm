@@ -17,7 +17,7 @@ export function ContactCard({ onSent }: ContactCardProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes("@")) {
-      setError("That doesn't look right — try again.");
+      setError("Adresse email invalide.");
       return;
     }
     setError("");
@@ -54,7 +54,7 @@ export function ContactCard({ onSent }: ContactCardProps) {
             color: "var(--fg-1)",
           }}
         >
-          Send a note
+          Écrivez-moi
         </h3>
         <p
           style={{
@@ -64,11 +64,11 @@ export function ContactCard({ onSent }: ContactCardProps) {
             margin: 0,
           }}
         >
-          Three lines is plenty. I read everything within a day or two.
+          Deux ou trois lignes suffisent. Je réponds sous 48h.
         </p>
       </div>
 
-      <Field label="Your name" placeholder="Léa" value={name} onChange={setName} />
+      <Field label="Nom" placeholder="Léa" value={name} onChange={setName} />
       <Field
         label="Email"
         type="email"
@@ -78,17 +78,17 @@ export function ContactCard({ onSent }: ContactCardProps) {
         error={error}
       />
       <Field
-        label="What's up?"
+        label="Message"
         as="textarea"
         rows={3}
-        placeholder="A quick hello, a project, a question…"
+        placeholder="Un bonjour, une opportunité, une question…"
         value={note}
         onChange={setNote}
       />
 
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <Button type="submit" icon="arrowRight">
-          Send a note
+          Envoyer
         </Button>
         <span
           style={{
@@ -97,7 +97,7 @@ export function ContactCard({ onSent }: ContactCardProps) {
             color: "var(--fg-3)",
           }}
         >
-          I&apos;ll only use this to reply.
+          Utilisé uniquement pour vous répondre.
         </span>
       </div>
     </form>

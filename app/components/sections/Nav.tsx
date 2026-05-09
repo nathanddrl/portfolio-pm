@@ -1,19 +1,26 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { SunMark } from "../ui/SunMark";
 import { Icon } from "../ui/Icon";
 import { Button } from "../ui/Button";
+import { useTheme } from "../../providers";
 
-interface NavProps {
-  active?: string;
-  dark: boolean;
-  onToggleTheme: () => void;
-  onCta: () => void;
-}
+const navItems = [
+  { label: "Projets", href: "/" },
+  { label: "Kioske", href: "/kioske" },
+  { label: "À propos", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
-const navItems = ["Work", "Writing", "About", "Contact"];
+export function Nav() {
+  const pathname = usePathname();
+  const { dark, toggle } = useTheme();
 
-export function Nav({ active = "Work", dark, onToggleTheme, onCta }: NavProps) {
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
     <header
       style={{
@@ -31,8 +38,8 @@ export function Nav({ active = "Work", dark, onToggleTheme, onCta }: NavProps) {
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <a
-        href="#"
+      <Link
+        href="/"
         style={{
           display: "flex",
           alignItems: "center",
@@ -47,30 +54,33 @@ export function Nav({ active = "Work", dark, onToggleTheme, onCta }: NavProps) {
       >
         <SunMark size={26} />
         Nathan Dudreuil
-      </a>
+      </Link>
 
       <nav style={{ display: "flex", gap: 26, fontFamily: "var(--font-sans), ui-sans-serif, sans-serif", fontSize: 14 }}>
-        {navItems.map((item) => (
-          <a
-            key={item}
-            href={`#${item.toLowerCase()}`}
-            style={{
-              color: item === active ? "var(--fg-1)" : "var(--fg-2)",
-              fontWeight: item === active ? 600 : 400,
-              textDecoration: "none",
-              paddingBottom: 4,
-              borderBottom: item === active ? "2px solid var(--brand)" : "2px solid transparent",
-              transition: "color var(--dur-base) var(--ease-out)",
-            }}
-          >
-            {item}
-          </a>
-        ))}
+        {navItems.map(({ label, href }) => {
+          const active = isActive(href);
+          return (
+            <Link
+              key={label}
+              href={href}
+              style={{
+                color: active ? "var(--fg-1)" : "var(--fg-2)",
+                fontWeight: active ? 600 : 400,
+                textDecoration: "none",
+                paddingBottom: 4,
+                borderBottom: active ? "2px solid var(--brand)" : "2px solid transparent",
+                transition: "color var(--dur-base) var(--ease-out)",
+              }}
+            >
+              {label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <button
-          onClick={onToggleTheme}
+          onClick={toggle}
           aria-label="Toggle theme"
           style={{
             background: "transparent",
@@ -87,8 +97,8 @@ export function Nav({ active = "Work", dark, onToggleTheme, onCta }: NavProps) {
         >
           <Icon name={dark ? "sun" : "moon"} size={16} />
         </button>
-        <Button onClick={onCta} icon="arrowRight">
-          Send a note
+        <Button href="/contact" icon="arrowRight">
+          Me contacter
         </Button>
       </div>
     </header>

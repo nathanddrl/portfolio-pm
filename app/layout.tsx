@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "./providers";
+import { Nav } from "./components/sections/Nav";
+import { Footer } from "./components/sections/Footer";
 
 const syne = Syne({
   variable: "--font-display",
@@ -25,7 +28,13 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${syne.variable} ${dmSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col" style={{ background: "var(--bg)", color: "var(--fg-1)" }}>
-        {children}
+        <ThemeProvider>
+          <Nav />
+          <main style={{ flex: 1 }}>
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

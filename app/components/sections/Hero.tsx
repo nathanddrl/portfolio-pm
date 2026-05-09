@@ -16,7 +16,7 @@ export function Hero() {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        <Overline>Product manager · Paris</Overline>
+        <Overline>Product Manager · Paris</Overline>
         <h1
           style={{
             fontFamily: "var(--font-display), ui-serif, Georgia, serif",
@@ -29,31 +29,43 @@ export function Hero() {
             textWrap: "balance",
           } as React.CSSProperties}
         >
-          I help product teams
+          3 ans côté code.
           <br />
-          ship{" "}
-          <em style={{ fontStyle: "italic", color: "var(--brand)" }}>calmer</em>.
+          Maintenant côté{" "}
+          <em style={{ fontStyle: "italic", color: "var(--brand)" }}>stratégie</em>.
         </h1>
-        <p
-          style={{
-            fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
-            fontSize: 19,
-            lineHeight: 1.55,
-            color: "var(--fg-2)",
-            margin: 0,
-            maxWidth: "52ch",
-          }}
-        >
-          Five years turning chaos into checklists at fintech and consumer
-          startups. Currently open to new challenges — let&apos;s chat over
-          coffee.
-        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <p
+            style={{
+              fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
+              fontSize: 19,
+              lineHeight: 1.55,
+              color: "var(--fg-2)",
+              margin: 0,
+              maxWidth: "52ch",
+            }}
+          >
+            3 ans à construire des produits en startup, côté code. Maintenant côté stratégie — avec la même obsession pour ce qui fonctionne vraiment.
+          </p>
+          <p
+            style={{
+              fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
+              fontSize: 19,
+              lineHeight: 1.55,
+              color: "var(--fg-2)",
+              margin: 0,
+              maxWidth: "52ch",
+            }}
+          >
+            J&apos;aime comprendre les problèmes avant de les résoudre, trouver l&apos;option qui tient à long terme, et travailler avec des gens qui ont envie de construire quelque chose qui compte.
+          </p>
+        </div>
         <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
-          <Button size="lg" icon="arrowRight" href="#work">
-            See selected work
+          <Button size="lg" icon="arrowRight" href="/kioske">
+            Voir le case study
           </Button>
-          <Button size="lg" variant="secondary" icon="download">
-            Download résumé
+          <Button size="lg" variant="secondary" icon="arrowRight" href="/contact">
+            Me contacter
           </Button>
         </div>
       </div>
