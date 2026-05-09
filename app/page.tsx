@@ -1,65 +1,141 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect } from "react";
+import { Nav } from "./components/sections/Nav";
+import { Hero } from "./components/sections/Hero";
+import { WorkCard } from "./components/sections/WorkCard";
+import { QuoteBlock } from "./components/sections/QuoteBlock";
+import { ContactCard } from "./components/sections/ContactCard";
+import { Footer } from "./components/sections/Footer";
+import { Toast } from "./components/sections/Toast";
+import { SectionHeader } from "./components/ui/SectionHeader";
+
+const projects = [
+  {
+    title: "Checkout refonte",
+    meta: "Fintech · 2024",
+    blurb:
+      "Réduction du taux d'abandon de 38% à 19% en simplifiant le tunnel de paiement et en introduisant des micro-animations rassurantes.",
+    tags: ["Conversion", "UX Research", "A/B Testing"],
+    gradient: "linear-gradient(135deg, #FFE2DC 0%, #F9D5A0 100%)",
+    featured: true,
+  },
+  {
+    title: "Onboarding redesign",
+    meta: "Consumer · 2023",
+    blurb:
+      "Refonte de l'activation utilisateur avec un onboarding progressif — time-to-value divisé par 2.",
+    tags: ["Activation", "Growth", "Mobile"],
+    gradient: "linear-gradient(135deg, #EAF2FA 0%, #FCF7EC 100%)",
+    featured: false,
+  },
+  {
+    title: "Mobile payments",
+    meta: "Fintech · 2023",
+    blurb: "Nouveau module de paiement mobile, de 0 à 50k transactions/mois en 4 sprints.",
+    tags: ["B2C", "Payments", "iOS & Android"],
+    gradient: "linear-gradient(135deg, #FCE8E0 0%, #FDF3DF 100%)",
+    featured: false,
+  },
+];
 
 export default function Home() {
+  const [dark, setDark] = useState(false);
+  const [toast, setToast] = useState(false);
+
+  useEffect(() => {
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDark(prefersDark);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+
+  const handleSent = () => {
+    setToast(true);
+    setTimeout(() => setToast(false), 3500);
+  };
+
+  const scrollToContact = () => {
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Nav
+        active="Work"
+        dark={dark}
+        onToggleTheme={() => setDark((d) => !d)}
+        onCta={scrollToContact}
+      />
+
+      <main style={{ flex: 1 }}>
+        {/* Hero */}
+        <Hero />
+
+        {/* Work section */}
+        <section
+          id="work"
+          style={{
+            maxWidth: 1200,
+            margin: "0 auto",
+            padding: "64px 32px",
+          }}
+        >
+          <SectionHeader
+            overline="Selected work"
+            title="Projects that shipped."
+            lead="A handful of bets I made with product teams — and how they turned out."
+          />
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 20,
+              marginTop: 40,
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {projects.map((project) => (
+              <WorkCard key={project.title} {...project} />
+            ))}
+          </div>
+        </section>
+
+        {/* Quote */}
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px" }}>
+          <QuoteBlock
+            quote="Nathan transformed how we think about the checkout experience. He asked uncomfortable questions early — and saved us three months of rework."
+            name="Marie Leconte"
+            role="Head of Product, Lydia"
+          />
         </div>
+
+        {/* Contact */}
+        <section
+          id="contact"
+          style={{
+            maxWidth: 1200,
+            margin: "0 auto",
+            padding: "64px 32px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 40,
+          }}
+        >
+          <SectionHeader
+            overline="Contact"
+            title="Let's talk."
+            lead="Que ce soit pour un projet, une opportunité ou juste échanger — je réponds à tout."
+          />
+          <ContactCard onSent={handleSent} />
+        </section>
       </main>
-    </div>
+
+      <Footer />
+
+      <Toast show={toast}>Message envoyé — je reviens vers vous sous 48h.</Toast>
+    </>
   );
 }
