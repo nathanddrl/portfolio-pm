@@ -1,36 +1,37 @@
 import { Button } from "../components/ui/Button";
 import { Tag } from "../components/ui/Tag";
 import { Overline } from "../components/ui/Overline";
+import { PrioritizationDrawer } from "../components/kioske/PrioritizationDrawer";
 
 const decisions = [
   {
-    decision: "Le onboarding — ne pas demander la visibilité du compte trop tôt",
+    decision: "Le versioning léger : modifier sans disparaître",
+    pourquoi:
+    "Sur une plateforme de contenu durable, permettre la modification post-publication sans couper la visibilité était non-négociable. Solution retenue : une v2 en draft pendant que la v1 reste active, swap à la republication, badge « mis à jour » pour la transparence. Simple à implémenter (un booléen et une copie de JSON), respectueux du lecteur en cours de lecture.",
+    ecarte:
+    "Modification directe sans versioning, avec le risque de casser une lecture en cours et de trahir la promesse d'un contenu durable.",
+  },
+  {
+    decision: "Le Big Bang Social, une décision d'architecture qui sert le produit",
+    pourquoi:
+    "Activer la couche sociale via un seul booléen système (social_layer_active) a un effet psychologique fort : tout le monde découvre ce que les autres ont créé au même moment, sans norme préétablie. L'architecture et l'expérience utilisateur sont alignées sur ce point précis.",
+    ecarte:
+    "Une activation progressive de la couche sociale aurait perdu l'effet de découverte collective et l'absence de norme qui favorise la diversité du contenu.",
+  },
+  {
+    decision: "Un algorithme chronologique assumé",
+    pourquoi:
+    "Le kiosque trie chronologiquement, sans algorithme de recommandation ni ranking par popularité. Décision explicite : équité de visibilité, simplicité backend, et refus délibéré de reproduire la mécanique de flux infini que Kioske cherche précisément à contourner.",
+    ecarte:
+    "Un algorithme de recommandation ou un ranking par popularité : contraire au positionnement, et coûteux à calibrer correctement avec peu de données au lancement.",
+  },
+  {
+    decision: "Repousser le choix de visibilité du compte",
     pourquoi:
       "La question « compte public ou privé » est anxiogène si l'utilisateur n'a encore rien créé. Elle devient concrète et naturelle après la première sauvegarde. L'onboarding a été structuré autour de ce principe : profil → premier magazine → première page sauvegardée → alors choix de visibilité.",
     ecarte:
-      "Demander la visibilité à l'inscription — crée une décision prématurée avant que l'utilisateur ait ressenti la moindre valeur du produit.",
-  },
-  {
-    decision: "Le versioning léger — modifier sans disparaître",
-    pourquoi:
-      "Sur une plateforme de contenu durable, permettre la modification post-publication sans couper la visibilité était non-négociable. Solution retenue : une v2 en draft pendant que la v1 reste active, swap à la republication, badge « mis à jour » pour la transparence. Simple à implémenter (un booléen et une copie de JSON), respectueux du lecteur en cours de lecture.",
-    ecarte:
-      "Modification directe sans versioning — risque de casser une lecture en cours et de trahir la promesse d'un contenu durable.",
-  },
-  {
-    decision: "Le Big Bang Social — une décision d'architecture qui sert le produit",
-    pourquoi:
-      "Activer la couche sociale via un seul booléen système (social_layer_active) n'est pas qu'une simplification technique. C'est ce qui rend possible l'effet psychologique du lancement simultané : tout le monde découvre ce que les autres ont créé au même moment, sans norme préétablie. L'architecture et l'expérience utilisateur sont alignées.",
-    ecarte:
-      "Activation progressive de la couche sociale — perdrait l'effet de découverte collective et l'absence de norme qui favorise la diversité du contenu.",
-  },
-  {
-    decision: "L'algorithme chronologique — un choix assumé",
-    pourquoi:
-      "Le kiosque trie chronologiquement, sans algorithme de recommandation ni ranking par popularité. Décision explicite : équité de visibilité, simplicité backend, et refus délibéré de reproduire la mécanique de flux infini que Kioske cherche précisément à contourner.",
-    ecarte:
-      "Algorithme de recommandation ou ranking par popularité — contraire au positionnement et coûteux à calibrer correctement avec peu de données au lancement.",
-  },
+      "Demander la visibilité à l'inscription aurait créé une décision prématurée, avant que l'utilisateur ait ressenti la moindre valeur du produit.",
+  }
 ];
 
 const deliverables = [
@@ -41,13 +42,13 @@ const deliverables = [
   },
   {
     number: "02",
-    title: "Spécifications fonctionnelles — 14 modules",
+    title: "Spécifications fonctionnelles, 14 modules",
     body: "Périmètre MVP défini avec précision : authentification, onboarding différencié mobile/desktop, éditeur desktop (Fabric.js, 4 types de blocs, smart guides, sauvegarde automatique), lecteur mobile, versioning léger, kiosque de découverte, graphe social, post-its à 3 niveaux de visibilité, notifications, modération & signalement, conformité RGPD. Chaque spec inclut règles métier, états système et décisions exclues du MVP avec leur justification.",
   },
   {
     number: "03",
     title: "Stratégie de lancement",
-    body: "Deux phases pensées ensemble : Solo Mode — 20-30 créateurs fondateurs recrutés pour peupler le kiosque avant toute visibilité sociale — puis Big Bang Social, activation d'un booléen système, découverte simultanée par tous, absence de norme préétablie pour maximiser la diversité du contenu. Une décision d'architecture autant qu'une décision produit.",
+    body: "Deux phases pensées ensemble : Solo Mode, 20-30 créateurs fondateurs recrutés pour peupler le kiosque avant toute visibilité sociale, puis Big Bang Social, activation d'un booléen système, découverte simultanée par tous, absence de norme préétablie pour maximiser la diversité du contenu. Une décision d'architecture autant qu'une décision produit.",
   },
   {
     number: "04",
@@ -59,7 +60,7 @@ const deliverables = [
 const moscow = {
   must: [
     "Authentification (email + magic link)",
-    "Éditeur desktop — Fabric.js, 4 types de blocs, smart guides, sauvegarde auto",
+    "Éditeur desktop (Fabric.js, 4 types de blocs, smart guides, sauvegarde auto)",
     "Lecteur mobile optimisé",
     "Kiosque de découverte (tri chronologique)",
     "Cycle de vie du magazine avec versioning léger",
@@ -108,13 +109,55 @@ const metrics = [
     axe: "Engagement",
     metric: "Magazines lus jusqu'au bout",
     definition: "% de magazines ouverts lus à 80%+",
-    why: "Valide que le format long retient l'attention — différenciateur clé vs scroll rapide",
+    why: "Valide que le format long retient l'attention, contrairement au scroll rapide.",
   },
   {
     axe: "North Star",
     metric: "Magazines publiés et accessibles",
     definition: "Total des magazines en statut public dans le kiosque",
     why: "Le kiosque doit avoir de la substance pour attirer et retenir les lecteurs",
+  },
+];
+
+const personas = [
+  {
+    side: "Côté créateur",
+    name: "Le Lifestyle Curator",
+    archetype: "20–35 ans · Urbain · Créatif dans l’âme",
+    quote:
+      "Sur Instagram, j’ai l’impression de rétrécir ce que je veux dire pour le faire rentrer dans un format. Je préfère passer 30 à 90 minutes sur un objet si je peux être fier du résultat au final.",
+    usages: [
+      "Journal intime aesthetic",
+      "Carnet de voyage",
+      "Revue culturelle personnelle",
+      "Moodboard narratif",
+      "Recommandations lifestyle",
+    ],
+    refs: [
+      "Acheteur de Kinfolk",
+      "Utilisateur de Moleskine",
+      "Early adopter Lemon8",
+    ],
+  },
+  {
+    side: "Côté lecteur",
+    name: "Le lecteur curieux",
+    archetype: "22–32 ans · Urbain · Curieux de nature",
+    quote:
+      "Je sauvegarde beaucoup. Je retrouve rarement. Tout se ressemble et disparaît à la même vitesse.",
+    usages: [
+      "Lecture posée, hors du feed",
+      "Suivi d’une dizaine de créateurs aimés",
+      "Découverte d’univers éditoriaux complets",
+      "Retour à des contenus durables",
+    ],
+    refs: [
+      "Lecteur Substack régulier",
+      "Sauvegarde sur Pinterest",
+      "Suit ses créateurs sur Instagram",
+    ],
+    payoff:
+      "Un kiosque à lui, avec les magazines des créateurs qu’il suit dans l’ordre où ils sont publiés. Pas d’algorithme qui décide à sa place : il ouvre, il lit, il repart.",
   },
 ];
 
@@ -163,7 +206,7 @@ export default function Kioske() {
               margin: "0 0 20px",
             }}
           >
-            Kioske — Plateforme sociale de magazines numériques personnels
+            Kioske, plateforme sociale de magazines numériques personnels
           </h1>
           <p
             style={{
@@ -173,7 +216,7 @@ export default function Kioske() {
               margin: "0 0 32px",
             }}
           >
-            Sur internet, le contenu est consommé vite et oublié encore plus vite. Il n&apos;existe pas de plateforme pensée pour créer et partager des objets numériques durables, esthétiques et travaillés — l&apos;équivalent du magazine papier, en natif digital. Kioske est cette plateforme.
+            Sur internet, le contenu est consommé vite et oublié encore plus vite. Il n&apos;existe pas de plateforme pensée pour créer et partager des objets numériques durables, esthétiques et travaillés, l&apos;équivalent du magazine papier mais en natif digital. Kioske est cette plateforme.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <Button href="/contact" icon="arrowRight">Me contacter</Button>
@@ -203,7 +246,7 @@ export default function Kioske() {
           }}
         >
           <span style={{ fontSize: 14, color: "rgba(0,0,0,0.4)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-            Visuel hero — à remplacer
+            Visuel hero - à remplacer
           </span>
         </div>
       </div>
@@ -224,7 +267,7 @@ export default function Kioske() {
         >
           <Overline>Mon rôle</Overline>
           <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--fg-1)", fontWeight: 600, margin: 0 }}>
-            Fondateur & Product Manager — de l&apos;idée au cadrage complet du MVP, en autonomie totale.
+            Fondateur & Product Manager, de l&apos;idée au cadrage complet du MVP, en autonomie totale.
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.65, color: "var(--fg-2)", margin: 0 }}>
             Statut actuel : pré-développement. La direction artistique est en cours de finalisation avant le lancement du développement.
@@ -240,10 +283,10 @@ export default function Kioske() {
             Le mouvement Digital Zine n&apos;a pas de maison.
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--fg-2)", margin: "0 0 16px" }}>
-            Les réseaux sociaux ont optimisé pour l&apos;engagement immédiat : scroll, like, oubli. Le mouvement du Digital Zine — une génération qui redécouvre l&apos;objet éditorial comme forme d&apos;expression personnelle — n&apos;a pas de plateforme à sa mesure.
+            Les réseaux sociaux ont optimisé pour l&apos;engagement immédiat : scroll, like, oubli. Le mouvement du Digital Zine, une génération qui redécouvre l&apos;objet éditorial comme forme d&apos;expression personnelle, n&apos;a pas de plateforme à sa mesure.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--fg-2)", margin: 0 }}>
-            Instagram ne rend pas justice à la richesse de ce qu&apos;on veut exprimer. Canva crée sans distribuer. Substack distribue sans mise en page. Issuu publie sans communauté. Kioske occupe l&apos;espace que personne n&apos;adresse : à l&apos;intersection de l&apos;éditeur créatif accessible, du format magazine long-form et du réseau social de découverte esthétique.
+            Instagram ne rend pas justice à la richesse de ce qu&apos;on veut exprimer. Canva permet de créer mais pas de distribuer, Substack distribue mais sans mise en page, et Issuu publie sans construire de communauté autour. Kioske se positionne dans cet angle mort : un éditeur créatif accessible, un format magazine long-form, et un réseau social pensé pour la découverte esthétique.
           </p>
         </div>
       </section>
@@ -256,7 +299,7 @@ export default function Kioske() {
             Un kiosque social de magazines numériques personnels.
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.75, color: "var(--fg-2)", margin: 0 }}>
-            Chaque utilisateur crée, publie et partage des magazines comme on partagerait un carnet ou un fanzine — avec une identité visuelle propre, un format durable, et une communauté qui partage le même goût pour le contenu travaillé.
+            Chaque utilisateur crée, publie et partage des magazines comme on partagerait un carnet ou un fanzine, avec une identité visuelle propre, un format durable, et une communauté qui partage le même goût pour le contenu travaillé.
           </p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
@@ -294,10 +337,10 @@ export default function Kioske() {
             </div>
             <ul style={{ margin: 0, padding: "0 0 0 16px", display: "flex", flexDirection: "column", gap: 8 }}>
               {[
-                "Instagram — pas de contenu éphémère ni de feed à scroller",
-                "Canva — distribution native, pas seulement création",
-                "Substack — mise en page éditoriale, pas juste du texte",
-                "Issuu — communauté et réseau social, pas seulement publication",
+                "Instagram, sans le contenu éphémère ni le feed à scroller",
+                "Canva, avec la distribution en plus de la création",
+                "Substack, avec une vraie mise en page éditoriale",
+                "Issuu, avec une communauté et un réseau social autour",
               ].map((item) => (
                 <li key={item} style={{ fontSize: 14, color: "var(--fg-2)", lineHeight: 1.55 }}>{item}</li>
               ))}
@@ -306,65 +349,84 @@ export default function Kioske() {
         </div>
       </section>
 
-      {/* 5. Persona */}
+      {/* 5. Personas */}
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px 80px" }}>
-        <Overline>Persona principal</Overline>
-        <h2 style={{ fontFamily: "var(--font-display), ui-serif, Georgia, serif", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", margin: "12px 0 32px", color: "var(--fg-1)" }}>
+        <Overline>Personas</Overline>
+        <h2 style={{ fontFamily: "var(--font-display), ui-serif, Georgia, serif", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", margin: "12px 0 8px", color: "var(--fg-1)" }}>
           Pour qui ?
         </h2>
-        <div style={{ maxWidth: 720 }}>
-          <div
-            style={{
-              background: "var(--bg-elevated)",
-              border: "1px solid var(--border)",
-              borderRadius: 16,
-              padding: "28px 32px",
-            }}
-          >
-            <div style={{ marginBottom: 16 }}>
-              <div style={{ fontWeight: 700, fontSize: 18, color: "var(--fg-1)", fontFamily: "var(--font-display), ui-serif, Georgia, serif", marginBottom: 4 }}>
-                Le Lifestyle Curator
+        <p style={{ fontSize: 15, color: "var(--fg-3)", margin: "0 0 32px", maxWidth: 640 }}>
+          Kioske s&apos;adresse à deux profils complémentaires : ceux qui veulent créer un objet éditorial qui leur ressemble, et ceux qui veulent le lire posément.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+          {personas.map((p) => (
+            <article
+              key={p.name}
+              style={{
+                background: "var(--bg-elevated)",
+                border: "1px solid var(--border)",
+                borderRadius: 16,
+                padding: "28px 32px",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--brand)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 14 }}>
+                {p.side}
               </div>
-              <div style={{ fontSize: 13, color: "var(--fg-3)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                20–35 ans · Urbain · Créatif dans l&apos;âme
-              </div>
-            </div>
-            <p style={{ fontSize: 15, fontStyle: "italic", color: "var(--fg-2)", lineHeight: 1.6, margin: "0 0 24px", borderLeft: "3px solid var(--brand)", paddingLeft: 16 }}>
-              &laquo;&nbsp;Instagram ne rend pas justice à la richesse de ce que je veux exprimer. J&apos;accepte de passer 30 à 90 minutes sur un objet si j&apos;en suis fier au final.&nbsp;&raquo;
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
-              <div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: "var(--fg-3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
-                  Usages types
+              <div style={{ marginBottom: 16 }}>
+                <div style={{ fontWeight: 700, fontSize: 18, color: "var(--fg-1)", fontFamily: "var(--font-display), ui-serif, Georgia, serif", marginBottom: 4 }}>
+                  {p.name}
                 </div>
-                <ul style={{ margin: 0, padding: "0 0 0 16px", display: "flex", flexDirection: "column", gap: 5 }}>
-                  {[
-                    "Journal intime aesthetic",
-                    "Carnet de voyage",
-                    "Revue culturelle personnelle",
-                    "Moodboard narratif",
-                    "Recommandations lifestyle",
-                  ].map((u) => (
-                    <li key={u} style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.45 }}>{u}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: "var(--fg-3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
-                  Références comportementales
+                <div style={{ fontSize: 13, color: "var(--fg-3)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                  {p.archetype}
                 </div>
-                <ul style={{ margin: 0, padding: "0 0 0 16px", display: "flex", flexDirection: "column", gap: 5 }}>
-                  {[
-                    "Acheteur de Kinfolk",
-                    "Utilisateur de Moleskine",
-                    "Early adopter Lemon8",
-                  ].map((r) => (
-                    <li key={r} style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.45 }}>{r}</li>
-                  ))}
-                </ul>
               </div>
-            </div>
-          </div>
+              <p style={{ fontSize: 15, fontStyle: "italic", color: "var(--fg-2)", lineHeight: 1.6, margin: "0 0 24px", borderLeft: "3px solid var(--brand)", paddingLeft: 16 }}>
+                «&nbsp;{p.quote}&nbsp;»
+              </p>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: p.payoff ? 24 : 0 }}>
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--fg-3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
+                    Usages types
+                  </div>
+                  <ul style={{ margin: 0, padding: "0 0 0 16px", display: "flex", flexDirection: "column", gap: 5 }}>
+                    {p.usages.map((u) => (
+                      <li key={u} style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.45 }}>{u}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--fg-3)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
+                    Références comportementales
+                  </div>
+                  <ul style={{ margin: 0, padding: "0 0 0 16px", display: "flex", flexDirection: "column", gap: 5 }}>
+                    {p.refs.map((r) => (
+                      <li key={r} style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.45 }}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              {p.payoff && (
+                <div
+                  style={{
+                    marginTop: "auto",
+                    background: "color-mix(in oklab, var(--brand) 6%, transparent)",
+                    border: "1px solid color-mix(in oklab, var(--brand) 20%, transparent)",
+                    borderRadius: 12,
+                    padding: "14px 16px",
+                  }}
+                >
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "var(--brand)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 6 }}>
+                    Ce que Kioske lui donne
+                  </div>
+                  <p style={{ fontSize: 13.5, color: "var(--fg-1)", lineHeight: 1.55, margin: 0 }}>
+                    {p.payoff}
+                  </p>
+                </div>
+              )}
+            </article>
+          ))}
         </div>
       </section>
 
@@ -409,7 +471,7 @@ export default function Kioske() {
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px 80px" }}>
         <Overline>Décisions produit clés</Overline>
         <h2 style={{ fontFamily: "var(--font-display), ui-serif, Georgia, serif", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", margin: "12px 0 8px", color: "var(--fg-1)" }}>
-          Ce qu&apos;on a choisi — et pourquoi.
+          Ce qu&apos;on a choisi, et pourquoi.
         </h2>
         <p style={{ fontSize: 15, color: "var(--fg-3)", margin: "0 0 40px", maxWidth: 560 }}>
           Les décisions qui définissent le produit ne sont pas toujours visibles. Voici celles qui ont compté.
@@ -461,11 +523,14 @@ export default function Kioske() {
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px 80px" }}>
         <Overline>Priorisation features</Overline>
         <h2 style={{ fontFamily: "var(--font-display), ui-serif, Georgia, serif", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", margin: "12px 0 8px", color: "var(--fg-1)" }}>
-          MoSCoW — ce qui entre dans le MVP.
+          MoSCoW, ce qui entre dans le MVP.
         </h2>
-        <p style={{ fontSize: 15, color: "var(--fg-3)", margin: "0 0 36px", maxWidth: 640 }}>
+        <p style={{ fontSize: 15, color: "var(--fg-3)", margin: "0 0 24px", maxWidth: 640 }}>
           La logique du MVP est dictée par la stratégie de lancement en deux phases : amorcer le kiosque en Solo Mode, puis activer la couche sociale. Seul ce qui sert ce double objectif entre dans le périmètre initial.
         </p>
+        <div style={{ marginBottom: 36 }}>
+          <PrioritizationDrawer />
+        </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           {[
             { label: "Must have", color: "#FF6F61", items: moscow.must },
@@ -505,7 +570,7 @@ export default function Kioske() {
           Ce que je mesurerais.
         </h2>
         <p style={{ fontSize: 15, color: "var(--fg-3)", margin: "0 0 32px", maxWidth: 600 }}>
-          Kioske est en pré-développement. Ces métriques sont celles que j&apos;ai choisies de suivre dès le lancement — formulées honnêtement dans le contexte réel du projet.
+          Kioske est en pré-développement. Ces métriques sont celles que j&apos;ai choisies de suivre dès le lancement - formulées honnêtement dans le contexte réel du projet.
         </p>
         <div style={{ border: "1px solid var(--border)", borderRadius: 16, overflow: "hidden" }}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -595,7 +660,7 @@ export default function Kioske() {
               Vous avez une question sur le projet ?
             </div>
             <p style={{ fontSize: 15, color: "var(--fg-2)", margin: 0 }}>
-              Je suis disponible pour en discuter — par email ou sur LinkedIn.
+              Je suis disponible pour en discuter, par email ou sur LinkedIn.
             </p>
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

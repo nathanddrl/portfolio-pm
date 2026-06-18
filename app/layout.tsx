@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nathan Dudreuil — Product Manager",
+  title: "Nathan Dudreuil - Product Manager",
   description: "Portfolio de Nathan Dudreuil, product manager basé à Paris.",
 };
 

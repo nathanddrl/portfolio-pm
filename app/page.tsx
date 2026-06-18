@@ -12,7 +12,7 @@ const projects = [
     title: "Kioske",
     meta: "Fondateur & Product Manager · En cours",
     blurb:
-      "Sur internet, le contenu est consommé vite et oublié encore plus vite. Il n'existe pas de plateforme pensée pour créer et partager des objets numériques durables, esthétiques et travaillés — l'équivalent du magazine papier, en natif digital.",
+      "Sur internet, le contenu est consommé vite et oublié encore plus vite. Il n'existe pas de plateforme pensée pour créer et partager des objets numériques durables, esthétiques et travaillés, l'équivalent du magazine papier mais en natif digital.",
     tags: ["Vision produit", "MVP", "Stratégie de lancement"],
     gradient: "linear-gradient(135deg, #FFE2DC 0%, #F9D5A0 100%)",
     featured: true,
@@ -45,7 +45,7 @@ export default function Home() {
         <SectionHeader
           overline="Projet"
           title="Kioske."
-          lead="De l'idée au cadrage complet du MVP — un projet fondé et piloté de bout en bout."
+          lead="De l'idée au cadrage complet du MVP, un projet fondé et piloté du début à la fin."
         />
 
         <div
@@ -97,7 +97,7 @@ export default function Home() {
                 margin: 0,
               }}
             >
-              Après une formation en développement et 3 ans d&apos;alternance en startup agile, j&apos;ai décidé de passer côté produit. Pas un pivot — une évolution logique. J&apos;ai vu de l&apos;intérieur comment les bonnes décisions produit font gagner du temps à toute une équipe, et comment les mauvaises en font perdre à tout le monde.
+              Après une formation en management de projet et 3 ans d&apos;alternance en société de développement de logiciel, j&apos;ai décidé de passer côté produit. C&apos;est la suite logique d&apos;un parcours où j&apos;ai vu de l&apos;intérieur comment les bonnes décisions produit font gagner du temps à toute une équipe, et comment les mauvaises en font perdre à tout le monde.
             </p>
             <p
               style={{
@@ -108,7 +108,7 @@ export default function Home() {
                 margin: 0,
               }}
             >
-              Aujourd&apos;hui je construis Kioske — de la vision au cadrage du MVP — pour démontrer que je sais structurer un produit de bout en bout.
+              Aujourd&apos;hui je construis Kioske, de la vision au cadrage du MVP, pour démontrer que je sais structurer un produit de bout en bout.
             </p>
           </div>
 
@@ -116,7 +116,7 @@ export default function Home() {
             {[
               {
                 title: "Comprendre avant de résoudre",
-                body: "Je ne saute pas aux solutions. Je cherche d'abord à comprendre le problème réel — pas le symptôme.",
+                body: "Je commence toujours par comprendre le problème réel avant de sauter aux solutions.",
               },
               {
                 title: "Parler le même langage que les devs",
@@ -124,7 +124,7 @@ export default function Home() {
               },
               {
                 title: "Viser ce qui tient à long terme",
-                body: "Pas de features pour faire plaisir. Des décisions qui font sens à 6 mois — même si elles sont inconfortables à court terme.",
+                body: "Je vise des décisions qui font sens à 6 mois, même si elles sont inconfortables à court terme, les features pour faire plaisir ne sont pas la priorité.",
               },
             ].map(({ title, body }) => (
               <div
@@ -170,23 +170,22 @@ export default function Home() {
       <section
         id="contact"
         style={{
-          maxWidth: 1200,
+          maxWidth: 1024,
           margin: "0 auto",
           padding: "64px 32px",
           display: "flex",
-          flexDirection: "column",
           gap: 40,
         }}
       >
         <SectionHeader
           overline="Contact"
           title="Parlons-en."
-          lead="Que ce soit pour un projet, une opportunité ou juste échanger — je réponds à tout."
+          lead="Que ce soit pour un projet, une opportunité ou juste pour échanger, je réponds à tout."
         />
         <ContactCard onSent={handleSent} />
       </section>
 
-      <Toast show={toast}>Message envoyé — je reviens vers vous sous 48h.</Toast>
+      <Toast show={toast}>Message envoyé, je reviens vers vous sous 48h.</Toast>
     </>
   );
 }

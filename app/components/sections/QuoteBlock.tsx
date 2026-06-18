@@ -47,7 +47,7 @@ export function QuoteBlock({ quote, name, role }: QuoteBlockProps) {
             color: "var(--fg-2)",
           }}
         >
-          <strong style={{ color: "var(--fg-1)" }}>{name}</strong> — {role}
+          <strong style={{ color: "var(--fg-1)" }}>{name}</strong> - {role}
         </footer>
       </div>
     </section>

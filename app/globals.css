@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Sunset Santorini — Design Tokens
+   Sunset Santorini - Design Tokens
    ============================================================ */
 
 :root {
@@ -115,7 +115,7 @@
   --space-11: 8rem;
 }
 
-/* Dark mode — auto via media query */
+/* Dark mode - auto via media query */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg:          #161310;
@@ -145,7 +145,7 @@
   }
 }
 
-/* Dark mode — manuel via data-theme */
+/* Dark mode - manuel via data-theme */
 [data-theme="dark"] {
   --bg:          #161310;
   --bg-elevated: #1F1B16;

@@ -1,4 +1,4 @@
-# CLAUDE.md — Portfolio PM de Nathan
+# CLAUDE.md - Portfolio PM de Nathan
 
 ## Contexte
 
@@ -24,7 +24,7 @@ Pas de blog. Pas de page projets liste. 4 pages, c'est tout.
 ## Page : Home (`/`)
 
 **Hero**
-- Nom + titre : "Nathan — Product Manager"
+- Nom + titre : "Nathan - Product Manager"
 - Phrase de positionnement courte (1-2 lignes) : ancienne identité dev, nouvelle posture PM, Kioske comme preuve concrète
 - CTA principal → `/kioske` ("Voir le case study")
 - CTA secondaire → `/contact` ("Me contacter")
@@ -35,7 +35,7 @@ Pas de blog. Pas de page projets liste. 4 pages, c'est tout.
 
 **Stack technique**
 - Liste sobre : React, Next.js, Node.js, TypeScript, PostgreSQL, Git
-- 1 ligne de contexte : "3 ans de full stack en startup — ça change la façon dont je pense les specs et parle aux devs."
+- 1 ligne de contexte : "3 ans de full stack en startup - ça change la façon dont je pense les specs et parle aux devs."
 - Lien GitHub externe
 
 ---
@@ -45,7 +45,7 @@ Pas de blog. Pas de page projets liste. 4 pages, c'est tout.
 Page centrale du site. Construite en sections scrollables.
 
 **1. Header**
-- Titre : "Kioske — Repenser le contenu social à l'ère de l'éphémère"
+- Titre : "Kioske - Repenser le contenu social à l'ère de l'éphémère"
 - Tagline : une phrase sur le problème résolu
 - Métadonnées : Rôle `Product Owner / Developer` · Statut `En cours` · Période
 - Visuel hero pleine largeur (placeholder mockup)
@@ -71,7 +71,7 @@ Page centrale du site. Construite en sections scrollables.
   Pourquoi : [raisonnement]
   Écarté   : [alternative rejetée + pourquoi]
   ```
-- Donner de l'espace à cette section — c'est la plus différenciante
+- Donner de l'espace à cette section - c'est la plus différenciante
 
 **6. Priorisation features**
 - Tableau MoSCoW : Must / Should / Could / Won't
@@ -80,7 +80,7 @@ Page centrale du site. Construite en sections scrollables.
 **7. Métriques de succès**
 - Tableau : métrique + définition + why it matters
 - Axes : Acquisition, Activation, Rétention, Engagement, North Star
-- Formulé honnêtement : "ce que je mesurerais" — le produit est en cours de build
+- Formulé honnêtement : "ce que je mesurerais" - le produit est en cours de build
 
 **8. Ce que j'ai appris**
 - 2-3 points de recul, prose courte, ton personnel
@@ -95,7 +95,7 @@ Page centrale du site. Construite en sections scrollables.
 - Placeholder photo
 - 1 paragraphe intro : parcours, ce qui a mené vers le PM
 - Timeline courte : formation → 3 ans alternance full stack startups → transition PM + Kioske
-- 3 points "ce que j'apporte" — formulés sans platitudes, ancrés dans le réel
+- 3 points "ce que j'apporte" - formulés sans platitudes, ancrés dans le réel
 - Centres d'intérêt courts : voyages, basket, gaming
 - Lien de téléchargement CV PDF (placeholder)
 
@@ -112,13 +112,13 @@ Page centrale du site. Construite en sections scrollables.
 
 ## Règles de développement
 
-- App Router Next.js uniquement — pas de `pages/`
-- Tailwind pour le style — pas de CSS modules sauf exception justifiée
+- App Router Next.js uniquement - pas de `pages/`
+- Tailwind pour le style - pas de CSS modules sauf exception justifiée
 - Composants dans `/components`, pages dans `/app`
-- Pas de librairie UI externe (shadcn, MUI, etc.) — tout custom
-- Contenu extrait dans `/content` (JSON ou TS) — rien en dur dans les pages
+- Pas de librairie UI externe (shadcn, MUI, etc.) - tout custom
+- Contenu extrait dans `/content` (JSON ou TS) - rien en dur dans les pages
 - Responsive mobile first
-- Pas d'animations complexes — sobriété avant tout
+- Pas d'animations complexes - sobriété avant tout
 - Les placeholders visuels doivent être des zones clairement identifiées et faciles à remplacer
 
 ---

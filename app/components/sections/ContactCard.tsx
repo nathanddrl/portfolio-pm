@@ -4,28 +4,83 @@ import { useState } from "react";
 import { Field } from "../ui/Field";
 import { Button } from "../ui/Button";
 
-interface ContactCardProps {
-  onSent: () => void;
-}
+type ContactCardProps = {
+  onSent?: () => void;
+};
 
 export function ContactCard({ onSent }: ContactCardProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [note, setNote] = useState("");
+  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes("@")) {
       setError("Adresse email invalide.");
       return;
     }
+    if (!message.trim()) {
+      setError("Le message ne peut pas être vide.");
+      return;
+    }
     setError("");
-    onSent();
-    setName("");
-    setEmail("");
-    setNote("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error();
+      setSent(true);
+      onSent?.();
+    } catch {
+      setError("Une erreur s'est produite. Réessayez ou écrivez-moi directement.");
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (sent) {
+    return (
+      <div
+        style={{
+          background: "var(--bg-elevated)",
+          border: "1px solid var(--border)",
+          borderRadius: 20,
+          padding: 40,
+          width: "100%",
+          boxShadow: "var(--shadow-sm)",
+        }}
+      >
+        <p
+          style={{
+            fontFamily: "var(--font-display), ui-serif, Georgia, serif",
+            fontWeight: 600,
+            fontSize: 20,
+            color: "var(--fg-1)",
+            margin: "0 0 8px",
+          }}
+        >
+          Message envoyé
+        </p>
+        <p
+          style={{
+            fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
+            fontSize: 14,
+            color: "var(--fg-2)",
+            margin: 0,
+          }}
+        >
+          Je vous réponds sous 48h.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -34,22 +89,21 @@ export function ContactCard({ onSent }: ContactCardProps) {
         background: "var(--bg-elevated)",
         border: "1px solid var(--border)",
         borderRadius: 20,
-        padding: 28,
+        padding: 40,
         display: "flex",
         flexDirection: "column",
-        gap: 16,
+        gap: 20,
         boxShadow: "var(--shadow-sm)",
-        maxWidth: 520,
         width: "100%",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 4 }}>
         <h3
           style={{
             fontFamily: "var(--font-display), ui-serif, Georgia, serif",
             fontWeight: 600,
-            fontSize: 24,
-            letterSpacing: "-0.015em",
+            fontSize: 28,
+            letterSpacing: "-0.02em",
             margin: 0,
             color: "var(--fg-1)",
           }}
@@ -59,9 +113,10 @@ export function ContactCard({ onSent }: ContactCardProps) {
         <p
           style={{
             fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
-            fontSize: 14,
+            fontSize: 15,
             color: "var(--fg-2)",
             margin: 0,
+            lineHeight: 1.5,
           }}
         >
           Deux ou trois lignes suffisent. Je réponds sous 48h.
@@ -75,20 +130,33 @@ export function ContactCard({ onSent }: ContactCardProps) {
         placeholder="you@studio.com"
         value={email}
         onChange={setEmail}
-        error={error}
+        error={error && error.includes("email") ? error : ""}
       />
       <Field
         label="Message"
         as="textarea"
         rows={3}
         placeholder="Un bonjour, une opportunité, une question…"
-        value={note}
-        onChange={setNote}
+        value={message}
+        onChange={setMessage}
       />
 
+      {error && !error.includes("email") && (
+        <p
+          style={{
+            fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
+            fontSize: 13,
+            color: "var(--danger-500)",
+            margin: 0,
+          }}
+        >
+          {error}
+        </p>
+      )}
+
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-        <Button type="submit" icon="arrowRight">
-          Envoyer
+        <Button type="submit" icon="arrowRight" disabled={loading}>
+          {loading ? "Envoi…" : "Envoyer"}
         </Button>
         <span
           style={{

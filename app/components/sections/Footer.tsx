@@ -23,7 +23,7 @@ export function Footer() {
       </div>
       <div style={{ display: "flex", gap: 18 }}>
         <a
-          href="https://linkedin.com/in/nathandudreuil"
+          href="https://linkedin.com/in/nathan-dudreuil"
           style={{ color: "var(--fg-2)", textDecoration: "none" }}
           target="_blank"
           rel="noopener noreferrer"
@@ -31,12 +31,12 @@ export function Footer() {
           LinkedIn
         </a>
         <a
-          href="https://read.cv/nathandudreuil"
+          href="/cv-nathan-dudreuil.pdf"
           style={{ color: "var(--fg-2)", textDecoration: "none" }}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Read.cv
+          CV
         </a>
         <a
           href="mailto:dudreuil.nathan@gmail.com"

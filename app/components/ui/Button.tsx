@@ -15,7 +15,10 @@ interface ButtonProps {
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>;
   type?: "button" | "submit";
   href?: string;
+  target?: string;
+  rel?: string;
   style?: CSSProperties;
+  disabled?: boolean;
 }
 
 const sizeStyles: Record<ButtonSize, CSSProperties> = {
@@ -44,7 +47,10 @@ export function Button({
   onClick,
   type = "button",
   href,
+  target,
+  rel,
   style,
+  disabled,
 }: ButtonProps) {
   const base: CSSProperties = {
     fontFamily: "var(--font-sans), ui-sans-serif, sans-serif",
@@ -59,6 +65,7 @@ export function Button({
     textDecoration: "none",
     ...sizeStyles[size],
     ...variantStyles[variant],
+    ...(disabled ? { opacity: 0.5, cursor: "not-allowed" } : {}),
     ...style,
   };
 
@@ -88,6 +95,8 @@ export function Button({
     return (
       <a
         href={href}
+        target={target}
+        rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
         style={base}
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}
@@ -104,11 +113,12 @@ export function Button({
     <button
       type={type}
       onClick={onClick}
+      disabled={disabled}
       style={base}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
-      onMouseDown={handleDown}
-      onMouseUp={handleUp}
+      onMouseEnter={disabled ? undefined : handleEnter}
+      onMouseLeave={disabled ? undefined : handleLeave}
+      onMouseDown={disabled ? undefined : handleDown}
+      onMouseUp={disabled ? undefined : handleUp}
     >
       {children}
       {icon && <Icon name={icon} size={size === "sm" ? 14 : 16} />}

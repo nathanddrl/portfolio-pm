@@ -52,7 +52,7 @@ export default function Footer() {
                 lineHeight: 'var(--lh-body)',
               }}
             >
-              Product Manager — construire plus sereinement. ☕
+              Product Manager - construire plus sereinement. ☕
             </span>
           </div>
 
@@ -98,7 +98,7 @@ export default function Footer() {
             © {year} Nathan Dudreuil. Fait avec soin.
           </p>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--fs-caption)', color: 'var(--ink-500)', margin: 0 }}>
-            Disponible pour des missions — écrivez-moi.
+            Disponible pour des missions - écrivez-moi.
           </p>
         </div>
       </div>

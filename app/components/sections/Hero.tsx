@@ -16,7 +16,7 @@ export function Hero() {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        <Overline>Product Manager · Paris</Overline>
+        <Overline>Product Manager</Overline>
         <h1
           style={{
             fontFamily: "var(--font-display), ui-serif, Georgia, serif",
@@ -29,10 +29,10 @@ export function Hero() {
             textWrap: "balance",
           } as React.CSSProperties}
         >
-          3 ans côté code.
+          Le sens avant la complexité.
           <br />
-          Maintenant côté{" "}
-          <em style={{ fontStyle: "italic", color: "var(--brand)" }}>stratégie</em>.
+          Clair, utile, 
+          <em style={{ fontStyle: "italic", color: "var(--brand)" }}> humain</em>.
         </h1>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <p
@@ -45,7 +45,7 @@ export function Hero() {
               maxWidth: "52ch",
             }}
           >
-            3 ans à construire des produits en startup, côté code. Maintenant côté stratégie — avec la même obsession pour ce qui fonctionne vraiment.
+            J'ai passé 3 ans à construire des produits en startup, côté code. Maintenant côté stratégie, avec la même obsession pour ce qui fonctionne vraiment.
           </p>
           <p
             style={{
@@ -61,8 +61,8 @@ export function Hero() {
           </p>
         </div>
         <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
-          <Button size="lg" icon="arrowRight" href="/kioske">
-            Voir le case study
+          <Button size="lg" icon="arrowRight" href="/cv-nathan-dudreuil.pdf" target="_blank">
+            Voir le CV
           </Button>
           <Button size="lg" variant="secondary" icon="arrowRight" href="/contact">
             Me contacter
